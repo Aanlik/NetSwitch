@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>NetSwitch</title>
+  <desc>A network signal flowing into a switch, on a deep blue macOS app tile.</desc>
+  <defs>
+    <linearGradient id="tile" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#20385A"/><stop offset="1" stop-color="#0B182B"/>
+    </linearGradient>
+    <linearGradient id="signal" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#A2F5E6"/><stop offset="1" stop-color="#49D9D0"/>
+    </linearGradient>
+  </defs>
+  <rect x="92" y="96" width="840" height="850" rx="195" fill="#071022" opacity=".20"/>
+  <rect x="92" y="82" width="840" height="840" rx="193" fill="url(#tile)" stroke="#365378" stroke-width="4"/>
+  <g fill="none" stroke-linecap="round" stroke-width="37">
+    <path d="M316 375c108-102 284-102 392 0" stroke="#8BEFE3"/>
+    <path d="M385 444c70-66 184-66 254 0" stroke="#56D9D3"/>
+    <path d="M456 513c31-29 81-29 112 0" stroke="#36BDBD"/>
+  </g>
+  <rect x="324" y="575" width="376" height="156" rx="78" fill="#102138" stroke="#446281" stroke-width="6"/>
+  <path d="M406 653h184" fill="none" stroke="#3B647C" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="409" cy="653" r="23" fill="#6F8AA6"/>
+  <circle cx="621" cy="653" r="58" fill="url(#signal)"/>
+  <path d="m605 653 12 12 23-25" fill="none" stroke="#134253" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

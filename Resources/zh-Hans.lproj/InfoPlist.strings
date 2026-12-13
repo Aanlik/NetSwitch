@@ -1,0 +1,2 @@
+"NSLocationUsageDescription" = "NetSwitch 需要定位服务来读取 Wi-Fi 名称，并匹配你的网络位置规则。";
+"NSLocationWhenInUseUsageDescription" = "NetSwitch 需要定位服务来读取 Wi-Fi 名称，并匹配你的网络位置规则。";

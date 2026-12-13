@@ -1,0 +1,21 @@
+# SwiftPM and Xcode
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+dist/
+# macOS and locally exported data
+.DS_Store
+*.app/
+NetSwitch.json
+*.p12
+*.pfx
+*.mobileprovision
+.env
+
+# Local-only files
+/Tests/
+/docs/
+/AGENTS.md
+*.log
