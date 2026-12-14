@@ -55,10 +55,13 @@ public struct Preferences: Codable, Equatable {
     public var fallbackLocation: LocationReference?
     public var debounce = 1.5
     public var showMenu = true
+    public var showMenuLocation = true
+    public var showMenuSpeed = true
+    public var menuVisible: Bool { showMenu || showMenuLocation || showMenuSpeed }
     public var showDock = true
     public var notifications = false
     public var sound = false
-    private enum CodingKeys: String, CodingKey { case fallback, defaultLocation, fallbackLocation, debounce, showMenu, showDock, notifications, sound }
+    private enum CodingKeys: String, CodingKey { case fallback, defaultLocation, fallbackLocation, debounce, showMenu, showMenuLocation, showMenuSpeed, showDock, notifications, sound }
     public init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         fallback = try values.decode(Bool.self, forKey: .fallback)
@@ -66,6 +69,8 @@ public struct Preferences: Codable, Equatable {
         fallbackLocation = try values.decodeIfPresent(LocationReference.self, forKey: .fallbackLocation)
         debounce = try values.decode(Double.self, forKey: .debounce)
         showMenu = try values.decode(Bool.self, forKey: .showMenu)
+        showMenuLocation = try values.decodeIfPresent(Bool.self, forKey: .showMenuLocation) ?? showMenu
+        showMenuSpeed = try values.decodeIfPresent(Bool.self, forKey: .showMenuSpeed) ?? showMenu
         showDock = try values.decodeIfPresent(Bool.self, forKey: .showDock) ?? true
         notifications = try values.decode(Bool.self, forKey: .notifications)
         sound = try values.decode(Bool.self, forKey: .sound)

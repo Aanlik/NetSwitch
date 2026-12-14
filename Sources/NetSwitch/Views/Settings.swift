@@ -108,8 +108,12 @@ struct SettingsView: View {
             }
             Section(L("Appearance")) {
                 Toggle(L("Show in Dock"), isOn: preference(\.showDock))
-                Toggle(L("Show Menu Bar Icon"), isOn: preference(\.showMenu))
-                if !model.backup.preferences.showMenu && !model.backup.preferences.showDock {
+            }
+            Section(L("Menu Bar")) {
+                Toggle(L("Status Icon"), isOn: preference(\.showMenu))
+                Toggle(L("Current Network Location"), isOn: preference(\.showMenuLocation))
+                Toggle(L("Live Speed · ↑ Upload / ↓ Download"), isOn: preference(\.showMenuSpeed))
+                if !model.backup.preferences.menuVisible && !model.backup.preferences.showDock {
                     Text(L("With both icons hidden, open NetSwitch from Finder or Spotlight."))
                         .font(.callout).foregroundStyle(.secondary)
                 }

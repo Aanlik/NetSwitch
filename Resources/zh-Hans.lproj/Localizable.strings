@@ -26,7 +26,10 @@
 "Set up %@" = "设置%@";
 "Startup & Appearance" = "启动与显示";
 "Review Login Items…" = "查看登录项…";
-"Show Menu Bar Icon" = "在菜单栏显示图标";
+"Menu Bar" = "菜单栏";
+"Status Icon" = "状态图标";
+"Current Network Location" = "当前网络位置";
+"Live Speed · ↑ Upload / ↓ Download" = "实时网速 · ↑ 上传 / ↓ 下载";
 "If the icon is hidden, open NetSwitch again from Finder or Spotlight to show this window." = "隐藏图标后，从访达或 Spotlight 再次打开 NetSwitch 即可唤出此窗口。";
 "Notify When Location Changes" = "切换时发送系统通知";
 "Play Notification Sound" = "播放通知提示音";

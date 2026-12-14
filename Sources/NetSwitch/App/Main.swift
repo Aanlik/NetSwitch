@@ -19,6 +19,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private let model = Controller()
     private var window: NSWindow?
     private var item: NSStatusItem?
+    private let display = MenuDisplay()
     private var lock: Int32 = -1
     private static let reopen = Notification.Name("org.netswitch.NetSwitch.reopen")
 
@@ -106,13 +107,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func updateMenu() {
-        guard model.backup.preferences.showMenu else {
+        let preferences = model.backup.preferences
+        guard preferences.menuVisible else {
+            display.stop()
             if let item { NSStatusBar.system.removeStatusItem(item); self.item = nil }
             return
         }
-        if item == nil { item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength) }
+        if item == nil { item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength) }
         let symbol = model.pause != .off ? "pause.circle" : (model.matched ? "wifi.circle.fill" : "wifi")
-        item?.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "NetSwitch")
+        if let button = item?.button {
+            display.configure(button, icon: preferences.showMenu ? symbol : nil,
+                              location: preferences.showMenuLocation ? (model.current?.name ?? "—") : nil,
+                              speed: preferences.showMenuSpeed)
+        }
         let menu = NSMenu()
         func add(_ title: String, _ action: Selector? = nil) -> NSMenuItem {
             let row = menu.addItem(withTitle: title, action: action, keyEquivalent: "")
